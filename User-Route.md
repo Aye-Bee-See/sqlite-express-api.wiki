@@ -37,3 +37,37 @@
 
 # Update
 
+## Update User
+
+* Query type: PUT
+* Route: localhost:3000/auth/user
+* Body Parameters:
+  * id - Int (Required)
+  * username - String (Optional, Unique) - Must be between 3 and 16 characters
+  * email - String (Optional, Unique) - Must be in email format
+  * password - String (Optional) - Must be a minimum of 7 characters
+  * name - String (Optional) - Must be between 3 and 32 characters
+  * bio - String (Optional) - Must be between 12 and 2400 characters
+  * role - String (Optional) - Must consist of either [admin, user, banned]
+* Returns: 
+  * msg: Success or failure message
+  * updatedRows (An int consisting of how many user objects were updated (should be one if successful), 
+  * newUser: The updated user object
+
+# Delete
+
+## Delete User
+
+* Query type: DELETE
+* Route: localhost:3000/auth/user
+* Body Parameters:
+  * id - Int (Required)
+* Returns: 
+  * msg: Success or failure message - String 
+  * deletedRows: An int consisting of how many user objects were updated (should be one if successful) - String
+
+# Other
+
+## Protected
+
+## Login
