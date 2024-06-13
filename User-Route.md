@@ -3,7 +3,7 @@
 ## Register Admin User
 
 * Query type: POST
-* Route: host:port/user
+* Route: localhost:3000/user
 * Parameters:
-** username - String (Required)
-** email - String (Required)
+* * username - String (Required)
+* * email - String (Required)
