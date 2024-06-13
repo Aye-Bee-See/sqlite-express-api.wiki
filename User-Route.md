@@ -5,5 +5,5 @@
 * Query type: POST
 * Route: localhost:3000/user
 * Parameters:
-* * username - String (Required)
-* * email - String (Required)
+ * username - String (Required)
+ * email - String (Required)
