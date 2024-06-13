@@ -7,3 +7,7 @@
 * Parameters:
   * username - String (Required)
   * email - String (Required)
+  * password - String (Required)
+  * name - String
+  * bio - String
+  * 
