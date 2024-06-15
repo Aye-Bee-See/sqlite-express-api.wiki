@@ -69,5 +69,10 @@
 # Other
 
 ## Protected
+This route is just for testing, it should ultimately be removed.
+
+* Query type: GET
+* Route: localhost:3000/auth/user
+
 
 ## Login
