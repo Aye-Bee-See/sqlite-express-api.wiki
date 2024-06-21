@@ -85,6 +85,8 @@ This route is just for testing, it should ultimately be removed.
   * username - String (Required) - Must be between 3 and 16 characters
   * password - String (Required)
 * Returns:
-  * msg:
-**If successful:** "ok"
-**If failure:** various error messages
+  * If successful:
+    * msg: "ok"
+    * token: [bearer token object]
+  * If failure:** 
+    * msg: [various error messages]
