@@ -2,47 +2,94 @@
 
 ### Create Prisoner
 
-Query type: POST
-Route: localhost:3000/prisoner/prisoner
-Body Parameters:
-birthName - String
-chosenName - String
-inmateID - String
-prison - Int (Required, verified against existing prisons) - The internal ID of an existing prison in our system.
-releaseDate - Date - e.g. "2029-04-05T23:24:24.819Z"
-bio - String
-status - String - Must be 'pending', 'pretrial', 'incarcerated', or 'free'
-Returns: Prisoner object:
-* prisoner
-  * id - Int,
-  * birthName
-  * chosenName
-  * prison
-  * inmateID
-  * releaseDate
-  * bio
-  * updatedAt
-  * createdAt
-* msg
+* Query type: POST
+* Route: localhost:3000/prisoner/prisoner
+* Body Parameters:
+  * birthName - String (Optional)
+  * chosenName - String (Optional)
+  * inmateID - String (Optional)
+  * prison - Int (Required, verified against existing prisons) - The internal ID of an existing prison in our system. (Optional)
+  * releaseDate - Date (Optional) - e.g. "2029-04-05T23:24:24.819Z"
+  * bio - String (Optional)
+  * status - String (Optional) - Must be 'pending', 'pretrial', 'incarcerated', or 'free'
+* Returns:
   * If successful:
-    * "Prisoner created successfully"
+    * prisoner
+      * id - Int
+      * birthName - String
+      * chosenName - String
+      * prison - Int
+      * inmateID - String
+      * releaseDate - Date
+      * bio - String
+      * updatedAt - Date
+      * createdAt - Date
+    * msg: "Prisoner created successfully."
   * If unsuccessful:
-    * [various error messages]
-
+      * msg: [various error messages]
 
 ## Read
 
 ### Get List of Prisoners
-Query type: POST
-Route: localhost:3000/prisoner/prisoners
-URL Query Parameters:
-
+* Query type: POST
+* Route: localhost:3000/prisoner/prisoners
+* URL Query Parameters:
+  * prison - Int - Displays only prisoners in a certain prison, specified by internal ID.
+  * full - Boolean - Displays more details on each prisoner, including the chats they own.
+* Returns:
+  * prisoners
+    * id - Int
+    * birthName - String
+    * chosenName - String
+    * prison - Int
+    * inmateID - String
+    * releaseDate - Date
+    * bio - String
+    * updatedAt - Date
+    * createdAt - Date
 
 ### Get Prisoner by ID
-Query type: POST
-Route: localhost:3000/prisoner/prisoner
-
+* Query type: POST
+* Route: localhost:3000/prisoner/prisoner/{prison id}
+* URL Parameters:
+    * {prisoner id} - Int (Required) 
 
 ## Update
 
+### Update Prisoner
+
+* Query type: PUT
+* localhost:3000/prisoner/prisoner
+* Body Parameters:
+  * id - Int (Required)
+  * birthName - String (Optional)
+  * chosenName - String (Optional)
+  * inmateID - String (Optional)
+  * prison - Int (Required, verified against existing prisons) - The internal ID of an existing prison in our system. (Optional)
+  * releaseDate - Date (Optional) - e.g. "2029-04-05T23:24:24.819Z"
+  * bio - String (Optional)
+  * status - String (Optional) - Must be 'pending', 'pretrial', 'incarcerated', or 'free'
+* Returns:
+  * prisoners
+    * id - Int
+    * birthName - String
+    * chosenName - String
+    * prison - Int
+    * inmateID - String
+    * releaseDate - Date
+    * bio - String
+    * updatedAt - Date
+    * createdAt - Date
+
 ## Delete
+
+### Delete Prisoner
+* Query type: DELETE
+* localhost:3000/prisoner/prisoner
+* Body parameters:
+  * id - Int (Required)
+* Returns:
+  * If successful:
+    * msg: "Prisoner successfully deleted."
+  * If unsuccessful:
+    * msg: "No such prisoner."
