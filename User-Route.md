@@ -73,6 +73,18 @@ This route is just for testing, it should ultimately be removed.
 
 * Query type: GET
 * Route: localhost:3000/auth/user
-
+* Returns:
+  * msg: 
+**if successfully authenticated with bearer JWT**: "Congrats! You are seeing this because you are authorized."
+**otherwise**: "Unauthorized"
 
 ## Login
+* Query type: POST
+* Route: localhost:3000/auth/login
+* Body Parameters:
+  * username - String (Required) - Must be between 3 and 16 characters
+  * password - String (Required)
+* Returns:
+  * msg:
+**If successful:** "ok"
+**If failure:** various error messages
